@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — HomeHunting</title>
+  <style>
+    /* ========== YOUR EXISTING STYLES ========== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigation Styles */
+    header {
+      background: #2c3e50;
+      padding: 15px 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Auth Container */
+    .auth-container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px;
+      background: rgb(126, 231, 214);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .auth-container h2 {
+      margin-bottom: 20px;
+      color: #c9ee26;
+    }
+
+    .auth-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #07ebcc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .auth-container button {
+      width: 100%;
+      padding: 12px;
+      background: #f33db6;
+      color: rgb(0, 0, 0);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .auth-container button:hover {
+      background: #f382e0;
+    }
+
+    .auth-container a {
+      color: #f886ef;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+ 
+
+  <!-- Your existing login form -->
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="email" placeholder="Email" required>
+      <input type="number" id="number" placeholder="phone number" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userEmail', email);
+      window.location.href = 'home.html'; // ✅ Redirect to home.html
+    });
+  </script>
+</body>
+</html>

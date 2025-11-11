@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Detail - Margic home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">StaySpot</div>
+  <a href="home.html" ></a>
+  <nav class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<section class="slider">
+  <button class="prev" onclick="prevSlide()">&#10094;</button>
+  <div class="slides"></div>
+  <button class="next" onclick="nextSlide()">&#10095;</button>
+</section>
+
+<section class="property-details">
+  <h2 id="property-title"></h2>
+  <p><strong>Location:</strong> <span id="property-location"></span></p>
+  <p><strong>Price:</strong> <span id="property-price"></span></p>
+  <p><strong>Description:</strong> <span id="property-description"></span></p>
+  <p><strong>Amenities:</strong> <span id="property-amenities"></span></p>
+</section>
+
+<div class="back">
+  <a href="index.html">Back to Home</a>
+</div>
+
+<footer>
+  <p>&copy;   © 2025 Margic home. All rights reserved.</p>
+</footer>
+
+<script>
+
+  const properties = {
+    1: {
+      title: "Maddona heights",
+      location: "Embu, Kangaru",
+      price: "20000ksh/ month",
+      description: "This luxury apartment offers modern living in the heart of Nairobi. Spacious rooms, fully equipped kitchen, and stunning city views.",
+      amenities: "WiFi, Gym, Parking",
+      images: ["image/maddona2.jpg","image/maddona3.jpg"]
+    },
+    2: {
+      title: "Queen sharleen apartments",
+      location: "Embu, Kangaru",
+      price: "30000ksh/ month",
+      description: "A charming cottage with sea view and cozy interior. Perfect for small families or couples.",
+      amenities: "WiFi, Garden, Parking",
+      images: ["image/queen2.jpg","image/queen3.jpg"]
+    },
+    3: {
+      title: "Brilliant apartments",
+      location: "Embu, Kayole",
+      price: "40000ksh/ month",
+      description: "Compact flat for singles or students. Modern furniture and fully equipped kitchen.",
+      amenities: "WiFi, Laundry",
+      images: ["image/brillian2.jpg","image/brilliant3.jpg"]
+    },
+    4: {
+      title: "Jehosh apartments",
+      location: "Embu, Kangaru",
+      price: "19000ksh / month",
+      description: "Spacious loft in the city center with high ceilings and modern decor.",
+      amenities: "WiFi, Gym, Parking",
+      images: ["image/jehosh2.jpg","image/jehosh3 (8).jpg"]
+    },
+    5: {
+      title: "Kamiu apartments",
+      location: "Embu, Kangaru",
+      price: "25000ksh/ month",
+      description: "Perfect for a family. 2 bedrooms, large living area, and private garden.",
+      amenities: "WiFi, Garden, Parking",
+      images: ["image/kamiu2.jpg","image/kamiu3.jpg"]
+    },
+    6: {
+      title: "Bluevalley apartments",
+      location: "Embu, Kangaru",
+      price: "15000ksh / month",
+      description: "Luxurious apartment  with amazing sunset views.",
+      amenities: "WiFi, Garden, Parking",
+      images: ["image/blu2.jpg","image/blu3.jpg"]
+    }
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const propertyId = urlParams.get('id') || 1; 
+
+
+  const property = properties[propertyId];
+  document.getElementById("property-title").innerText = property.title;
+  document.getElementById("property-location").innerText = property.location;
+  document.getElementById("property-price").innerText = property.price;
+  document.getElementById("property-description").innerText = property.description;
+  document.getElementById("property-amenities").innerText = property.amenities;
+
+  const slidesContainer = document.querySelector('.slides');
+  property.images.forEach((imgSrc, index) => {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    if(index === 0) img.classList.add("active");
+    slidesContainer.appendChild(img);
+  });
+
+  // Slider logic
+  let current = 0;
+  const slides = document.querySelectorAll('.slides img');
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  }
+</script>
+
+</body>
+</html>
